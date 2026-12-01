@@ -17,7 +17,7 @@ research_direction: 有限能量下固定服务时域内的实际本地及机载
 working_title: null
 diagnosed_stage: M5
 stage_confidence: high
-working_checkpoint: M5 第一阶段实现与 Replay 集成小试通过独立复审，正式比较前待解决直接基线全回退
+working_checkpoint: M5 直接基线预热后接管资格通过独立复审，已提交正式训练申请 R2，启动预检与正式授权待审
 active_expert_skills: []
 expert_tasks:
   active: []
@@ -30,6 +30,11 @@ expert_tasks:
     expert: sci-skills-paper-deep-reading
     lifecycle: VERIFIED
     stage_acceptance_recommendation: REPAIR
+  - id: K6-M5-QUALIFICATION-R1-REVIEW
+    expert: sci-skills-statistical-reporting
+    lifecycle: VERIFIED
+    stage_acceptance_recommendation: NOT_ASSESSED
+    evidence: 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_INDEPENDENT_REVIEW_R1.md
   planned_after_confirmation:
   - sci-skills-literature-search
   - sci-skills-paper-deep-reading
@@ -94,9 +99,10 @@ field_status:
     R3_formal_checks: 配置分组、储备 2218−2200=18 J、两槽承诺储备、守恒与维数的静态核验通过
     M4_acceptance: 18 项单测，12 个完整周期，240 槽逐槽账本审计通过
     M5_R1: SAC 与 TD3 请求语义与更新通过，25 项测试，六臂各 24 槽试跑，严格 SAC 与 TD3 独立复跑指纹一致
+    M5_direct_qualification_R1: 两 direct 臂在三个配对种子上各 8/8 槽认证且正完成，共 360 槽账本通过及 31 项单测
   pending_verification:
-  - 直接臂正式比较资格
-  - 正式预算与冻结后的逐算法版本
+  - 正式启动口径与随机探索接管
+  - 正式预算、源码提交、候选名单、调参与独立测试路径审批
   - Lyapunov 是否纳入主表
   evidence_locked:
   - 文献覆盖与创新性
@@ -121,7 +127,7 @@ major_decision_approval:
   - 主算法
   - 正式实验
   - 目标期刊
-  current_candidate_authority: M5 第一阶段小规模集成已授权且完成。正式训练与基线实验待授权。
+  current_candidate_authority: 资格检查授权已执行完成。共同启动预检、正式训练与正式基线实验均待单独授权。
   k6_targeted_survey: 进入新增 K=6 专项调研前按 V1.1 形成任务书
   review_before_advancing: 按原项目治理安排独立科学复核及研究者确认
 provisional_method_application_plan:
@@ -192,15 +198,21 @@ completed_outputs:
   - 09_Experiments/01_Protocols/K6_M5_LYAPUNOV_FEASIBILITY.md
   - 09_Experiments/01_Protocols/K6_M5_INDEPENDENT_REVIEW_R1.md
   - 09_Experiments/01_Protocols/K6_M5_TRAINING_AUTH_REQUEST_R1.md
+  M5_direct_qualification_R1:
+  - 12_Deliveries/UAV_MEC_K6_M5_QUALIFICATION_R1.zip
+  - 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_RESULTS_R1.md
+  - 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_INDEPENDENT_REVIEW_R1.md
+  - 09_Experiments/01_Protocols/K6_M5_FAIR_PROTOCOL_R2.md
+  - 09_Experiments/01_Protocols/K6_M5_FORMAL_TRAINING_AUTH_REQUEST_R2.md
 current_blockers:
-- A 级正式比较前资格缺口。SAC-direct 与 TD3-direct 短跑均 24/24 回退，实际完成量为零。
+- A 级正式启动范围。空初始边缘库存下六个 direct 离线 Actor 探针均未通过，需要共同启动与探索验证。
 - 正式训练及正式基线实验尚未授权
 next_action:
   type: PROMPT
   stage: M5
-  plan: 09_Experiments/01_Protocols/K6_M5_TRAINING_AUTH_REQUEST_R1.md
+  plan: 09_Experiments/01_Protocols/K6_M5_FORMAL_TRAINING_AUTH_REQUEST_R2.md
   expected_return_materials:
-  - 对资格检查范围的授权或修改意见
+  - 对正式训练授权申请 R2 中启动预检及正式待审条件的裁定
 external_baselines:
   status: 四类候选组合获原则认可；最终名单未冻结
   minimum_candidates:
@@ -240,7 +252,7 @@ external_baselines:
   domain_candidate_review: Deng Entropy Normalization SAC 优先补全文及工件。SAC-TR 和 C-SAC 有公开全文，适配后仍须保留原方法关键机制。
   lyapunov_recommendation: Mao 等 IEEE TWC 2017 算法 1+3 适配可行，待最小验证。
   ensac_evidence: 全文已核；建议列直接领域近邻，不列主表；配套源码和许可证未认证。
-  implementation_authorization: M5 第一阶段、Replay 集成、公平协议与小规模试跑已授权且完成。正式训练、正式基线实验待授权。
+  implementation_authorization: M5 第一阶段和有界直接基线资格检查已获授权且已完成。启动预检、正式训练及正式基线实验待另批。
   independent_review: 候选适配和静态证据通过独立复审，研究者已确认 M2 通过。
   action_fairness: 动态对照共享各户连续分流选择权；固定 0.5 用同模型做专门消融，记录 18 有效维与熵校准。
 stage_acceptance:
@@ -261,8 +273,9 @@ stage_acceptance:
     evidence: 12_Deliveries/UAV_MEC_K6_M4_ENV_ACCEPTANCE_R1.zip
     researcher_confirmed_on: '2026-12-02'
   M5:
-    status: 部分通过，第一阶段独立复审通过
+    status: 部分通过，第一阶段及直接基线资格检查通过独立复审
     evidence: 09_Experiments/01_Protocols/K6_M5_INDEPENDENT_REVIEW_R1.md
+    qualification_evidence: 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_INDEPENDENT_REVIEW_R1.md
 m3_model_review:
   status: 通过，R3 已冻结
   authorization: 研究者确认启动
@@ -345,3 +358,27 @@ m5_implementation_r1:
   pilot_summary: 09_Experiments/02_Runs/K6_M5_PILOT_R1/pilot_summary.json
   fair_protocol: 09_Experiments/01_Protocols/K6_M5_FAIR_PROTOCOL_R1.md
   formal_training_authorized: false
+m5_qualification_r1:
+  status: 通过（共同预热后的确定性接管资格）
+  authorization: K6-M5-QUALIFICATION-CHECK-AUTHORIZATION-R1
+  delivery: 12_Deliveries/UAV_MEC_K6_M5_QUALIFICATION_R1.zip
+  plan: 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_PLAN_R1.md
+  fair_protocol: 09_Experiments/01_Protocols/K6_M5_FAIR_PROTOCOL_R2.md
+  summary: 09_Experiments/02_Runs/K6_M5_QUALIFICATION_R1/qualification_summary.json
+  failure_reasons: 09_Experiments/02_Runs/K6_M5_QUALIFICATION_R1/failure_reasons.json
+  review: 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_INDEPENDENT_REVIEW_R1.md
+  formal_authorization_application: 09_Experiments/01_Protocols/K6_M5_FORMAL_TRAINING_AUTH_REQUEST_R2.md
+  paired_seeds:
+  - 520101
+  - 520102
+  - 520103
+  warmup_slots_per_pair: 12
+  actor_slots_per_pair: 8
+  total_interactions: 360
+  direct_actor_passed_slots_per_algorithm: 24
+  direct_cold_probes_rejected: 6
+  regression_tests_passed: 31
+  uniform_pilot_preserved: true
+  formal_training_authorized: false
+  formal_training_started: false
+  formal_baselines_started: false

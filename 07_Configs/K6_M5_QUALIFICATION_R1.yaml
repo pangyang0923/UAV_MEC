@@ -1,0 +1,20 @@
+version: K6-M5-QUALIFICATION-R1
+scenario: K6-R3-S0
+timing: nominal
+paired_seeds: [520101, 520102, 520103]
+arms: [sac-direct, td3-direct, sac-projection, sac-strict, sac-weak, sac-strict-fixed05]
+interaction_cap_per_arm_seed: 60
+warmup_slots: 12
+actor_slots: 8
+teacher:
+  local_cap_cycles_per_s: 80000000
+  edge_cap_cycles_per_s_per_user: 80000000
+  uplink_cap_bit_per_user: 135000
+  inventory_fraction: 0.5
+  energy_fraction_user_per_component: 0.25
+  shared_room_fraction: 0.5
+calibration:
+  updates: 160
+  learning_rate: 0.001
+  latent_clip_epsilon: 0.000001
+  deterministic_takeover: true
