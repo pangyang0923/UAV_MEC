@@ -350,7 +350,9 @@ class K6Env:
         request = self.scale * (z + 1) / 2
         if self.fixed_split:
             request[18:] = self.beta
+        mapping_started = perf_counter()
         decision, search = self._select(request, started)
+        search["safety_mapping_ms"] = (perf_counter() - mapping_started) * 1000
         info = dict(decision, **search, t=self.t, Z=self.Z, A=self.A.copy(), g=self.g.copy(),
                     request_z=z.copy(), request=request, L=self.L.copy(), O=self.O.copy(),
                     Q=self.Q.copy(), E=self.E.copy(), Eu=self.Eu, h=self.h.copy(),

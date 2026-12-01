@@ -3,7 +3,7 @@ product_name: SCI-Skills
 product_version: 3.0.2
 contract_version: '1.0'
 entry_route: project_continue
-last_updated: '2026-12-01'
+last_updated: '2026-12-02'
 timezone: Asia/Shanghai
 project_binding:
   status: 已确认接续 K=6 New SAC
@@ -17,7 +17,7 @@ research_direction: 有限能量下固定服务时域内的实际本地及机载
 working_title: null
 diagnosed_stage: M5
 stage_confidence: high
-working_checkpoint: M3 R3 已冻结，M4 环境工程验收通过，M5 实现与训练计划已单独提交，待后续授权
+working_checkpoint: M5 第一阶段实现与 Replay 集成小试通过独立复审，正式比较前待解决直接基线全回退
 active_expert_skills: []
 expert_tasks:
   active: []
@@ -76,10 +76,10 @@ stage_status:
   - M2
   - M3
   - M4
-  partially_passed: []
+  partially_passed:
+  - M5
   failed: []
   not_assessed:
-  - M5
   - M6
   - M7
 field_status:
@@ -93,9 +93,11 @@ field_status:
     ensac_fulltext: IEEE 14 页、系统拓扑、状态动作、归一化、更新与仿真出处已核
     R3_formal_checks: 配置分组、储备 2218−2200=18 J、两槽承诺储备、守恒与维数的静态核验通过
     M4_acceptance: 18 项单测，12 个完整周期，240 槽逐槽账本审计通过
+    M5_R1: SAC 与 TD3 请求语义与更新通过，25 项测试，六臂各 24 槽试跑，严格 SAC 与 TD3 独立复跑指纹一致
   pending_verification:
-  - 独立测试路径、对照版本与正式预算
-  - 主运行口径及 100 ms 候选目标的部署适用性
+  - 直接臂正式比较资格
+  - 正式预算与冻结后的逐算法版本
+  - Lyapunov 是否纳入主表
   evidence_locked:
   - 文献覆盖与创新性
   - K=6 数学规格和安全性证明
@@ -119,7 +121,7 @@ major_decision_approval:
   - 主算法
   - 正式实验
   - 目标期刊
-  current_candidate_authority: 已通过 M4 环境验收，下一阶段实现、正式训练及实验按后续授权执行
+  current_candidate_authority: M5 第一阶段小规模集成已授权且完成。正式训练与基线实验待授权。
   k6_targeted_survey: 进入新增 K=6 专项调研前按 V1.1 形成任务书
   review_before_advancing: 按原项目治理安排独立科学复核及研究者确认
 provisional_method_application_plan:
@@ -184,15 +186,21 @@ completed_outputs:
   - 06_Source/README_K6_M4.md
   M5_plan_only:
   - 09_Experiments/01_Protocols/K6_M5_ALGORITHM_TRAINING_PLAN.md
+  M5_implementation_R1:
+  - 12_Deliveries/UAV_MEC_K6_M5_IMPLEMENTATION_R1.zip
+  - 09_Experiments/01_Protocols/K6_M5_FAIR_PROTOCOL_R1.md
+  - 09_Experiments/01_Protocols/K6_M5_LYAPUNOV_FEASIBILITY.md
+  - 09_Experiments/01_Protocols/K6_M5_INDEPENDENT_REVIEW_R1.md
+  - 09_Experiments/01_Protocols/K6_M5_TRAINING_AUTH_REQUEST_R1.md
 current_blockers:
-- M5 算法实现与训练授权
-- 正式对照版本、预算和独立评估路径
+- A 级正式比较前资格缺口。SAC-direct 与 TD3-direct 短跑均 24/24 回退，实际完成量为零。
+- 正式训练及正式基线实验尚未授权
 next_action:
   type: PROMPT
   stage: M5
-  plan: 09_Experiments/01_Protocols/K6_M5_ALGORITHM_TRAINING_PLAN.md
+  plan: 09_Experiments/01_Protocols/K6_M5_TRAINING_AUTH_REQUEST_R1.md
   expected_return_materials:
-  - 对 M5 计划的实施授权或修改意见
+  - 对资格检查范围的授权或修改意见
 external_baselines:
   status: 四类候选组合获原则认可；最终名单未冻结
   minimum_candidates:
@@ -230,9 +238,9 @@ external_baselines:
   - SAC 加通用安全投影
   - 队列感知 Lyapunov 在线优化（改编）
   domain_candidate_review: Deng Entropy Normalization SAC 优先补全文及工件。SAC-TR 和 C-SAC 有公开全文，适配后仍须保留原方法关键机制。
-  lyapunov_recommendation: Mao 2017 算法 1+3 适配优先；Nouri 2020 作为 NOMA 无线子问题参考。
+  lyapunov_recommendation: Mao 等 IEEE TWC 2017 算法 1+3 适配可行，待最小验证。
   ensac_evidence: 全文已核；建议列直接领域近邻，不列主表；配套源码和许可证未认证。
-  implementation_authorization: 研究者已授权 M3 轻量冻结与 M4 环境开发和测试，正式训练与基线实验待授权
+  implementation_authorization: M5 第一阶段、Replay 集成、公平协议与小规模试跑已授权且完成。正式训练、正式基线实验待授权。
   independent_review: 候选适配和静态证据通过独立复审，研究者已确认 M2 通过。
   action_fairness: 动态对照共享各户连续分流选择权；固定 0.5 用同模型做专门消融，记录 18 有效维与熵校准。
 stage_acceptance:
@@ -251,6 +259,10 @@ stage_acceptance:
     status: 通过（工程验收）
     confirmed_on: '2026-12-01'
     evidence: 12_Deliveries/UAV_MEC_K6_M4_ENV_ACCEPTANCE_R1.zip
+    researcher_confirmed_on: '2026-12-02'
+  M5:
+    status: 部分通过，第一阶段独立复审通过
+    evidence: 09_Experiments/01_Protocols/K6_M5_INDEPENDENT_REVIEW_R1.md
 m3_model_review:
   status: 通过，R3 已冻结
   authorization: 研究者确认启动
@@ -323,3 +335,13 @@ research_execution_policy:
   - A 必须解决
   - B 合理简化
   - C 不作为当前投稿阻断条件
+m5_implementation_r1:
+  delivery: 12_Deliveries/UAV_MEC_K6_M5_IMPLEMENTATION_R1.zip
+  tests_passed: 25
+  replay_tests_passed: 7
+  pilot_arms: 6
+  nominal_slots: 144
+  stress_profile_slots: 4
+  pilot_summary: 09_Experiments/02_Runs/K6_M5_PILOT_R1/pilot_summary.json
+  fair_protocol: 09_Experiments/01_Protocols/K6_M5_FAIR_PROTOCOL_R1.md
+  formal_training_authorized: false

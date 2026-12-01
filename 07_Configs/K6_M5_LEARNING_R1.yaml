@@ -1,0 +1,48 @@
+version: K6-M5-R1
+arms:
+  sac-direct: {algorithm: sac, mechanism: direct, fixed_split: false}
+  td3-direct: {algorithm: td3, mechanism: direct, fixed_split: false}
+  sac-projection: {algorithm: sac, mechanism: projection, fixed_split: false}
+  sac-strict: {algorithm: sac, mechanism: strict, fixed_split: false}
+  sac-weak: {algorithm: sac, mechanism: weak, fixed_split: false}
+  sac-strict-fixed05: {algorithm: sac, mechanism: strict, fixed_split: true}
+learner:
+  hidden: [256, 256]
+  gamma: 1.0
+  tau: 0.005
+  actor_lr: 0.0003
+  critic_lr: 0.0003
+  alpha_lr: 0.0003
+  initial_alpha: 0.2
+  policy_delay: 2
+  exploration_noise: 0.1
+  target_noise: 0.2
+  noise_clip: 0.5
+pilot:
+  scenario: K6-R3-S0
+  master_seed: 5101
+  episode_seeds: [510101, 510102]
+  steps: 24
+  warmup: 8
+  batch_size: 8
+  replay_capacity: 128
+  profile_seed: 510201
+  profile_steps: 4
+formal_proposal:
+  status: pending_authorization
+  scenario: K6-R3-S0
+  timing: nominal
+  steps_per_training_run: 20000
+  training_replicates: [6101, 6102, 6103, 6104, 6105]
+  training_path_namespace: 61000000
+  tuning_path_namespace: 62000000
+  validation_path_ids: [62000001, 62000002, 62000003, 62000004, 62000005, 62000006, 62000007, 62000008, 62000009, 62000010]
+  test_path_ids: [63000001, 63000002, 63000003, 63000004, 63000005, 63000006, 63000007, 63000008, 63000009, 63000010, 63000011, 63000012, 63000013, 63000014, 63000015, 63000016, 63000017, 63000018, 63000019, 63000020]
+  warmup: 1000
+  batch_size: 128
+  replay_capacity: 50000
+  tuning_trials_per_learning_arm: 3
+  tuning_steps_per_trial: 4000
+  tuning_master_seed: 6201
+  tuning_candidate_learning_rates: [0.0001, 0.0003, 0.001]
+  statistics_resampling_seed: 6401
