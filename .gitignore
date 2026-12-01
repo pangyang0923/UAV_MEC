@@ -1,0 +1,31 @@
+# Python caches, environments, and local secrets
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local editor and OS files
+.idea/
+*.code-workspace
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Downloaded reference papers and packaged deliveries
+/01_Literature/01_Papers/*.pdf
+/UAV_MEC_K6_PHASE1_*.zip
+/12_Deliveries/*.zip
+
+# Generated experiment data
+/09_Experiments/02_Runs/
+/09_Experiments/03_Logs/
+/09_Experiments/04_Checkpoints/
+/10_Results/01_Raw/

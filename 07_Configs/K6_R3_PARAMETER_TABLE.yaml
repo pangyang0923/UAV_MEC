@@ -1,0 +1,404 @@
+config_version: K6-M3-R3
+status: candidate_pending_freeze
+unit_system:
+  queue: input bit
+  energy: J
+  power: W
+  frequency: cycle/s
+  distance: m
+  time: s
+sources:
+  V11: 项目治理 V1.1 §2–5，规模、悬停、能量账本与暂定服务期
+  D: 研究者本轮 D1–D3 决策
+  MENG: 本地原文 Meng 等 GLOBECOM 2023 DOI 10.1109/GLOBECOM54140.2023.10437353，§II、IV，逆平方
+    LoS、100 m、0.1 W、1000 cycles/bit 和 −60 dB 参考增益
+  XU: Xu 等 2020 DOI 10.1186/s13638-020-01778-2，§3、§6，固定 UAV 与双用户子信道参照
+  BG: 项目治理 CURRENT_PROJECT_STATUS.md A13 历史记录，10 W 仅作为新配置建模取值来源
+  DESIGN: R3 明示仿真假设或数值建议，有待批准和敏感性检验；无实测校准
+  NUM: R3 计算协议建议；SciPy 1.9.3 本机已识别，仅锁定候选版本
+records:
+- id: K
+  value: 6
+  unit: users
+  source: V11
+- id: uav_count
+  value: 1
+  unit: UAV
+  source: V11
+- id: N
+  value: 20
+  unit: slot
+  source: V11
+- id: delta
+  value: 1
+  unit: s/slot
+  source: V11
+- id: uav_xyz
+  value:
+  - 0
+  - 0
+  - 100
+  unit: m
+  source: MENG; DESIGN
+- id: user_xyz
+  value:
+  - - 30
+    - 0
+    - 0
+  - - -120
+    - 0
+    - 0
+  - - 0
+    - 45
+    - 0
+  - - 0
+    - -105
+    - 0
+  - - 36
+    - 48
+    - 0
+  - - -54
+    - -72
+    - 0
+  unit: m
+  source: DESIGN
+- id: total_bandwidth
+  value: 3000000
+  unit: Hz
+  source: DESIGN
+- id: group_bandwidth
+  value: 1000000
+  unit: Hz/group
+  source: D; DESIGN
+- id: g_ref_1m
+  value: 1.0e-06
+  unit: dimensionless W/W
+  source: MENG
+- id: path_loss_exponent
+  value: 2
+  unit: dimensionless
+  source: MENG
+- id: reference_distance
+  value: 1
+  unit: m
+  source: MENG
+- id: thermal_noise_dbm_hz
+  value: -174
+  unit: dBm/Hz
+  source: DESIGN
+- id: receiver_noise_figure_db
+  value: 7
+  unit: dB
+  source: DESIGN
+- id: N0
+  value: 1.995262314968883e-20
+  unit: W/Hz
+  source: derived from −167 dBm/Hz
+- id: pmax
+  value:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  unit: W
+  source: MENG; DESIGN
+- id: f_local_max
+  value:
+  - 600000000
+  - 600000000
+  - 600000000
+  - 600000000
+  - 600000000
+  - 600000000
+  unit: cycle/s
+  source: DESIGN
+- id: f_shared_max
+  value: 3000000000
+  unit: cycle/s
+  source: DESIGN
+- id: c_local
+  value:
+  - 1000
+  - 1000
+  - 1000
+  - 1000
+  - 1000
+  - 1000
+  unit: cycle/input bit
+  source: MENG; DESIGN
+- id: c_edge
+  value:
+  - 1000
+  - 1000
+  - 1000
+  - 1000
+  - 1000
+  - 1000
+  unit: cycle/input bit
+  source: MENG; DESIGN
+- id: kappa_local
+  value:
+  - 1.0e-27
+  - 1.0e-27
+  - 1.0e-27
+  - 1.0e-27
+  - 1.0e-27
+  - 1.0e-27
+  unit: J s²/cycle³
+  source: DESIGN
+- id: kappa_uav
+  value: 1.0e-28
+  unit: J s²/cycle³
+  source: DESIGN
+- id: E_user_initial
+  value:
+  - 1.8
+  - 2
+  - 2.2
+  - 2
+  - 2.2
+  - 1.8
+  unit: J
+  source: DESIGN
+- id: E_uav_initial
+  value: 2218
+  unit: J
+  source: DESIGN
+- id: P_hover
+  value: 100
+  unit: W
+  source: DESIGN
+- id: P_background
+  value: 10
+  unit: W
+  source: BG; DESIGN
+- id: b_slot
+  value: 110
+  unit: J
+  source: derived
+- id: rho_initial
+  value: 2200
+  unit: J
+  source: derived
+- id: rho_terminal
+  value: 0
+  unit: J
+  source: V11; derived
+- id: initial_edge_allowance
+  value: 18
+  unit: J
+  source: derived
+- id: L_max
+  value:
+  - 1000000
+  - 1000000
+  - 1000000
+  - 1000000
+  - 1000000
+  - 1000000
+  unit: input bit
+  source: DESIGN
+- id: O_max
+  value:
+  - 1200000
+  - 1200000
+  - 1200000
+  - 1200000
+  - 1200000
+  - 1200000
+  unit: input bit
+  source: DESIGN
+- id: Q_max
+  value:
+  - 1500000
+  - 1500000
+  - 1500000
+  - 1500000
+  - 1500000
+  - 1500000
+  unit: input bit
+  source: DESIGN
+- id: Q_shared_max
+  value: 6000000
+  unit: input bit
+  source: DESIGN
+- id: queues_initial
+  value:
+  - 0
+  - 0
+  - 0
+  unit: input bit per queue and user
+  source: DESIGN
+- id: last_upload_batch_initial
+  value: 0
+  unit: input bit per user
+  source: DESIGN
+- id: arrival_base
+  value:
+  - 300000
+  - 420000
+  - 340000
+  - 460000
+  - 380000
+  - 500000
+  unit: input bit/slot
+  source: DESIGN
+- id: regime_names
+  value:
+  - normal
+  - burst
+  unit: categorical
+  source: DESIGN
+- id: Z0_prob
+  value:
+  - 1
+  - 0
+  unit: probability
+  source: DESIGN
+- id: regime_transition
+  value:
+  - - 0.85
+    - 0.15
+  - - 0.35
+    - 0.65
+  unit: 'probability (rows: current)'
+  source: DESIGN
+- id: arrival_regime_factor
+  value:
+  - 1
+  - 1.75
+  unit: dimensionless
+  source: DESIGN
+- id: arrival_uniform_factor
+  value:
+  - 0.8
+  - 1.2
+  unit: dimensionless
+  source: DESIGN
+- id: gain_regime_factor
+  value:
+  - 1
+  - 0.65
+  unit: dimensionless
+  source: DESIGN
+- id: gain_uniform_factor
+  value:
+  - 0.85
+  - 1.15
+  unit: dimensionless
+  source: DESIGN
+- id: fixed_beta_and_fallback
+  value: 0.5
+  unit: fraction
+  source: D; DESIGN
+- id: discount
+  value: 1
+  unit: dimensionless
+  source: V11
+- id: reward_scale
+  value: 1000000
+  unit: input bit
+  source: DESIGN
+- id: slsqp_ftol
+  value: 1.0e-09
+  unit: dimensionless
+  source: NUM
+- id: slsqp_maxiter
+  value: 60
+  unit: iterations/start
+  source: NUM
+- id: slsqp_eps
+  value: 1.0e-07
+  unit: dimensionless
+  source: NUM
+- id: score_distance_band
+  value: 0.02
+  unit: mean normalized squared distance
+  source: DESIGN
+- id: weak_score_scale
+  value: 3000000
+  unit: input bit
+  source: 'derived: Δ f_U / min c_U'
+- id: max_solver_starts
+  value: 8
+  unit: starts/slot
+  source: NUM
+- id: nominal_validation_trigger
+  value: 1.0e-10
+  unit: normalized residual
+  source: NUM
+- id: runtime_total_ms
+  value: 100
+  unit: ms proposal for future profiling
+  source: NUM
+- id: runtime_anchor_ms
+  value: 20
+  unit: ms
+  source: NUM
+- id: runtime_search_cutoff_ms
+  value: 80
+  unit: ms cumulative
+  source: NUM
+- id: observer_scales
+  value:
+    t: 32
+    queues: 2097152
+    E_UE: 4
+    E_U: 4096
+    arrivals: 2097152
+    gain: 9.313225746154785e-10
+    last_batch: 2097152
+    Z: 1
+  unit: power-of-two by coordinate unit
+  source: DESIGN
+- id: constraint_scales
+  value:
+    queue_bit: 1000000
+    rate_bit_per_s: 1000000
+    cpu_cycle_per_s: 3000000000
+    cpu_cycles_per_slot: 3000000000
+    user_and_uav_energy_J: 1
+    power_W: 0.1
+    ratio: 1
+  unit: SI by residual field
+  source: NUM
+- id: deadlines_enforced_in
+  value:
+  - runtime_profile_only
+  - nominal_count_budget
+  unit: named modes
+  source: NUM
+scenarios:
+- id: K6-R3-S0
+  pairs:
+  - - 1
+    - 2
+  - - 3
+    - 4
+  - - 5
+    - 6
+  sic_order: descending gain, tie user id ascending
+- id: K6-R3-S1-RX
+  pairs:
+  - - 1
+    - 2
+  - - 3
+    - 4
+  - - 5
+    - 6
+  sic_order: descending executed received power g*p, tie user id ascending
+  change_from: 'K6-R3-S0: only SIC order'
+- id: K6-R3-S2-PAIR
+  pairs:
+  - - 1
+    - 3
+  - - 5
+    - 6
+  - - 4
+    - 2
+  sic_order: descending gain, tie user id ascending
+  change_from: 'K6-R3-S0: only pairing'
+deferred_approvals:
+- 最终基线版本、训练交互与调参预算、测试路径数量、实测运行时可行性、SAC 温度与网络结构、实现授权

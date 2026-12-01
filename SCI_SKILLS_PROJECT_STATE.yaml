@@ -1,0 +1,283 @@
+project_id: UAV_MEC
+product_name: SCI-Skills
+product_version: 3.0.2
+contract_version: '1.0'
+entry_route: project_continue
+last_updated: '2026-12-01'
+timezone: Asia/Shanghai
+project_binding:
+  status: 已确认接续 K=6 New SAC
+  state_workspace: F:/pangy/Desktop/毕业论文/shiyan/UAV_MEC
+  candidate_research_repository: F:/pangy/Desktop/毕业论文/shiyan/UAV_MEC_RESEARCH_NEW
+  authority_document: 00_Governance/UAV_MEC_NEW_SAC_MAINLINE_UPDATE_V1.1_2026-11-28.md
+  existing_repository_write_required: false
+primary_paper_family: M
+family_confidence: high
+research_direction: 有限能量下固定服务时域内的实际本地及机载边缘计算完成量
+working_title: null
+diagnosed_stage: M3
+stage_confidence: high
+working_checkpoint: M3 R3 数学规格、参数与数值协议复审通过，待研究者冻结审查
+active_expert_skills: []
+expert_tasks:
+  active: []
+  completed:
+  - id: M2-K6-EVIDENCE-01
+    expert: sci-skills-paper-deep-reading
+    lifecycle: VERIFIED
+    stage_acceptance_recommendation: REPAIR
+  - id: M2-K6-LEARNING-R1
+    expert: sci-skills-paper-deep-reading
+    lifecycle: VERIFIED
+    stage_acceptance_recommendation: REPAIR
+  planned_after_confirmation:
+  - sci-skills-literature-search
+  - sci-skills-paper-deep-reading
+target:
+  journal: null
+  article_type: null
+  language: null
+  deadline: null
+available_resources:
+  literature:
+  - archive: 12_Deliveries/UAV_MEC_SAC_SOURCE_SURVEY_R1.zip
+    sha256: 1ad20d327a566c546672974903c28acf7f4b8f698cdac36d330dc32d5313e458
+    manifest_entries_verified: 14
+  - archive: 12_Deliveries/UAV_MEC_SAC_SOURCE_SURVEY_SUPPLEMENT_R1.zip
+    sha256: 323bbce05c05ea1a37720c11f20f8419d3942a7b24d6065f49788626a6dba6f0
+    manifest_entries_verified: 11
+  external_requirements:
+  - AGENTS.md
+  - 00_Governance/UAV_MEC_NEW_SAC_MAINLINE_UPDATE_V1.1_2026-11-28.md
+  fulltext_reviewed:
+  - path: 01_Literature/01_Papers/Computation_Throughput_Maximization_for_UAV-Enabled_MEC_via_Uplink_NOMA.pdf
+    pages: 6
+    sha256: a3274d89a3cca36ece385e8a97b013319938668a235f0176fd451122e8bc651a
+  - path: 01_Literature/01_Papers/Resilient_User-Centric_UAV-Assisted_Mobile_Edge_Computing_Joint_Task_Offloading_and_Resource_Allocation_via_Hierarchical_Hybrid_Sequential_Optimization.pdf
+    pages: 18
+    sha256: 3581da6745a415d36e686874f0b08a5820b1c6073f03f23b71110589e575efff
+  - path: 01_Literature/01_Papers/Slice-Aware_Resource_Allocation_Based_on_LSTM-SAC_Joint_With_Priority-Based_Greedy_User_Association_in_UAV-Assisted_MEC_Networks.pdf
+    pages: 18
+    sha256: 9461788c9682beb0ce722a36a918a3a8c459d65e2cd80e030535e9120b43bd0c
+  - path: 01_Literature/01_Papers/Energy-efficient task offloading in user-centric
+      UAV-MEC networks_ A discrete soft actor–critic approach with multi-AP cooperation.pdf
+    pages: 14
+    sha256: 6c763f71a917a4f1cf5e578457b81b2ef4c3e7a7e38d921b5029f2efe2b3680c
+    doi: 10.1016/j.comnet.2026.112576
+  - path: 01_Literature/01_Papers/Entropy_Normalization_SAC-Based_Task_Offloading_for_UAV-Assisted_Mobile-Edge_Computing.pdf
+    pages: 14
+    sha256: 6f2b62feabc8d9af1ff3ad0b6a77b2e86ce943cd7d83228979233ef0378d9bc6
+    doi: 10.1109/JIOT.2024.3395276
+data_sufficiency:
+  status: UNKNOWN
+stage_status:
+  passed:
+  - M1
+  - M2
+  partially_passed:
+  - M3
+  failed: []
+  not_assessed:
+  - M4
+  - M5
+  - M6
+  - M7
+field_status:
+  verified:
+    repository_scope: 相邻仓库的 K=6 目标为六个地面用户与一架无人机，New SAC 仍为提案
+    archive_integrity: 两包通过 CRC、成员清单、逐文件 SHA-256、回执成员数和有效载荷摘要核验
+    intake_acceptance: M1 四项产出可从 AGENTS.md 与 V1.1 §1–5 复核，问题、场景和主指标已通过
+    public_survey: 已核 NOMA 分组先例、槽初边缘库存、已有硬安全投影，以及公开学习工件适用范围
+    fulltext_audit: Meng 的五户同块、完整因果式及计算量；Chen 的历史编码 Replay；Pang 的 HAPPO、BOT 和论文工件链接
+    uc_dsac_fulltext: 全文已审。地面多 AP、整任务二选一、离散功率和长期 UAV 能耗目标。当前作为领域近邻，离散或混合 K=6 时可复核改编。
+    ensac_fulltext: IEEE 14 页、系统拓扑、状态动作、归一化、更新与仿真出处已核
+    R3_formal_checks: 配置分组、储备 2218−2200=18 J、两槽承诺储备、守恒与维数的静态核验通过
+  pending_verification:
+  - 研究者 R3 冻结审批
+  - 后续授权的数值求解时限与浮点通过率验证
+  - 独立测试路径与正式预算
+  evidence_locked:
+  - 文献覆盖与创新性
+  - K=6 数学规格和安全性证明
+  - 独立实验、统计结论与期刊要求
+historical_evidence:
+  scope: K=3 历史分支
+  reuse_rule: 仅供项目溯源与内部排重。历史 K=3 实验不进入主对照、性能排序或 K=6 增益结论。
+  relevant_records:
+  - PQUAWARE
+  - R5.9
+  - SAC-R1
+  - SAC-R2
+  - Theorem 4.9
+major_decision_approval:
+  owner: 研究者
+  packet: 备选方案、证据、风险、时间和资源影响、建议与可逆性
+  covers:
+  - 研究主线
+  - 创新主张
+  - 数学规格冻结
+  - 主算法
+  - 正式实验
+  - 目标期刊
+  current_candidate_authority: Phase 1 公开文献与公开源码静态调研
+  k6_targeted_survey: 进入新增 K=6 专项调研前按 V1.1 形成任务书
+  review_before_advancing: 按原项目治理安排独立科学复核及研究者确认
+provisional_method_application_plan:
+  M1:
+    task: 界定应用场景、痛点、主指标与研究边界
+    output: 问题定义、场景说明、痛点清单、评价目标
+    acceptance: 场景清晰、问题具体、主指标可判定
+  M2:
+    task: 核查外部主流基线与直接近邻，形成适配矩阵和可投稿主张的证据门槛
+    output: 现有方法对照、证据索引、创新候选与缺口清单
+    acceptance: 对照可定位，差异有原始证据，缺失全文和适用范围有记录
+  M3:
+    task: 经授权设计数学模型、算法与证明路线
+    output: 模型规范、状态动作与奖励合同、算法流程和证明
+    acceptance: 因果时序与记账闭合、证明前提明确、独立复核和用户批准
+  M4:
+    task: 经批准实现可复现原型和验证入口
+    output: 源码、配置、运行说明和边界检查记录
+    acceptance: 正常入口可用，守恒、安全边界与行为差分有验证依据
+  M5:
+    task: 经批准在同一 K=6 环境运行外部主流对照、消融、统计和制图
+    output: 实验协议、日志、原始结果、统计与绘图源码和图件
+    acceptance: 比较公平、失败可追溯、结论与适用范围对应、图件可复算
+  M6:
+    task: 根据已通过的模型、算法和实验写作
+    output: 稿件、补充材料、论断证据索引
+    acceptance: 主张都有来源、推导或结果支持，方法可复现
+  M7:
+    task: 核实期刊要求、独立预审、闭合修改并准备投稿材料
+    output: 终稿、附录、投稿信、声明和投稿检查清单
+    acceptance: 逐项核对当前期刊要求，关键问题闭合并经研究者确认
+completed_outputs:
+  intake:
+  - SCI_SKILLS_PROJECT_STATE.yaml
+  - 只读盘点相邻仓库与复算两份调研包完整性
+  M1:
+  - UAV_MEC_K6_PHASE1_SCOPING_R1.zip#K6_PHASE1_TASK.md
+  M2_scoping:
+  - UAV_MEC_K6_PHASE1_SCOPING_R1.zip
+  M2_survey_R1:
+  - UAV_MEC_K6_PHASE1_SURVEY_R1.zip
+  M2_fulltext_R1:
+  - 12_Deliveries/UAV_MEC_K6_FULLTEXT_REVIEW_R1.zip
+  M2_uc_dsac_fulltext:
+  - 12_Deliveries/UAV_MEC_K6_UCDSAC_FULLTEXT_R1.zip
+  M2_external_baseline_fit:
+  - 12_Deliveries/UAV_MEC_K6_BASELINE_FIT_R1.zip
+  M2_external_baseline_matrix_R2:
+  - 12_Deliveries/UAV_MEC_K6_M2_BASELINE_MATRIX_R2.zip
+  M2_ensac_review_R3:
+  - 12_Deliveries/UAV_MEC_K6_M2_ENSAC_REVIEW_R3.zip
+  M3_math_spec_R1:
+  - 12_Deliveries/UAV_MEC_K6_M3_MATH_SPEC_R1.zip
+  M3_math_spec_R2:
+  - 12_Deliveries/UAV_MEC_K6_M3_MATH_SPEC_R2.zip
+  M3_math_spec_R3:
+  - 12_Deliveries/UAV_MEC_K6_M3_MATH_SPEC_R3.zip
+current_blockers:
+- 研究者 R3 冻结审批
+- 后续授权的数值求解时限与浮点通过率验证
+- 独立测试路径与正式预算
+next_action:
+  type: PROMPT
+  stage: M3
+  expected_return_materials:
+  - 研究者对 R3 的冻结裁定或修订意见
+  after_confirmation: 记录冻结审查决定。环境、训练和正式实验各自取得授权后执行。
+external_baselines:
+  status: 四类候选组合获原则认可；最终名单未冻结
+  minimum_candidates:
+  - method: 标准 SAC
+    purpose: 同状态、动作及通用可行处理下检验基座效果
+    source: https://proceedings.mlr.press/v80/haarnoja18b.html
+  - method: TD3
+    purpose: 连续控制下的外部强基准，若动作合同为混合式需重新选同类对照
+    source: https://proceedings.mlr.press/v80/fujimoto18a.html
+  - method: SAC 加通用安全投影
+    purpose: 控制投影本身的影响，比较所提储备与接纳机制
+    source: https://openreview.net/pdf/fe94a4cd92134eceb50551bf8b915a9702afb305.pdf
+  - method: 队列感知 Lyapunov 在线卸载
+    purpose: 非学习算法代表，按本项目同一因果信息和物理合同改编
+    source: https://ira.lib.polyu.edu.hk/handle/10397/96181
+  - method: 领域近邻候选
+    purpose: C-SAC 能源成本处理优先评估；Meng 用作同块 NOMA 与完成量近邻，有必要时单独报告离线规划参照
+    sources:
+    - https://www.mdpi.com/1424-8220/26/4/1149
+    - https://ieeexplore.ieee.org/document/10437353/
+  fairness:
+  - 所有主对照在同一 K=6 模型、预算、物理约束和已披露信息下比较
+  - 学习方法对齐训练环境步数与调参机会，共享独立评估路径
+  - 检查对照的原始假设、实现身份、可行处理、改编范围与指标
+  - 以实际完成 bit 为主指标，报告配对差值、置信区间、失败或不可行率和推理成本
+  - 消融单独识别学习器、通用安全映射和所提储备或接纳模块
+  publication_gate: 核心主张应同时有外部近邻的逐条差异、可审查的理论保证或机制证据、可复现公平对照及适用边界
+  uc_dsac_assessment:
+    role: 领域近邻和离散动作备选
+    direct_main_comparison: 连续联合动作下不建议直接纳入
+    remaining: 公开训练源码及原文时延可行性执行细节未确认
+  proposed_main_comparisons:
+  - 标准 SAC
+  - TD3（连续动作时）
+  - SAC 加通用安全投影
+  - 队列感知 Lyapunov 在线优化（改编）
+  domain_candidate_review: Deng Entropy Normalization SAC 优先补全文及工件。SAC-TR 和 C-SAC
+    有公开全文，适配后仍须保留原方法关键机制。
+  lyapunov_recommendation: Mao 2017 算法 1+3 适配优先；Nouri 2020 作为 NOMA 无线子问题参考。
+  ensac_evidence: 全文已核；建议列直接领域近邻，不列主表；配套源码和许可证未认证。
+  implementation_authorization: 研究者已授权 M3 草拟与独立复审。M3 规格冻结、M4 实现、训练和实验待分别审批。
+  independent_review: 候选适配和静态证据通过独立复审，研究者已确认 M2 通过。
+  action_fairness: 动态对照共享各户连续分流选择权；固定 0.5 用同模型做专门消融，记录 18 有效维与熵校准。
+stage_acceptance:
+  M2:
+    status: 通过
+    confirmed_by: 研究者
+    confirmed_on: '2026-12-01'
+    evidence: 12_Deliveries/UAV_MEC_K6_M2_ENSAC_REVIEW_R3.zip
+    ensac_role: 直接领域近邻
+    main_baselines: 四类候选保留，最终名单未冻结
+m3_model_review:
+  status: 部分通过
+  authorization: 研究者确认启动
+  approval_scope: 数学规格草案及独立审查
+  decisions_pending:
+  - R3 数值参数、模型和运行协议冻结
+  - 正式对照名单、版本与训练评估预算
+  math_verified: 三队列守恒、批次服务、共享 CPU 与两槽能量储备；实数递归可行证明；名义 45 维公开 Markov 条件
+  numeric_requirements:
+  - 浮点复算与时限为候选规格
+  - 后续获批环境静态/动态验收
+  - 正式比较参数冻结
+  decisions_approved:
+    D2_split:
+      mode: 按已披露当槽到达逐用户动态分流
+      joint_continuous_dimensions: 24
+      fixed_counterfactual: 0.5
+      ratio_convention: β 是新到达任务的卸载份额
+    numerical_scope:
+      theory_and_simulation: 连续实值资源和 bit
+      retained: 浮点可行性、守恒残差及边界检查
+      hardware_grid_proof: false
+    D1:
+      primary: K6-R3-S0
+      pairs:
+      - - 1
+        - 2
+      - - 3
+        - 4
+      - - 5
+        - 6
+      bandwidth: 等分
+      SIC: 已披露当槽增益降序，理想 SIC
+      sensitivities:
+      - K6-R3-S1-RX
+      - K6-R3-S2-PAIR
+    D3:
+      primary_candidate: 严格下一槽兑现承诺
+      comparators:
+      - 弱可兑现排序
+      - 通用安全投影
+      confirmed_scope: 研究候选，效果、最终创新身份待验证
+  independent_review: R3 静态规格复审通过；仿真数值、运行时及效果未验证
