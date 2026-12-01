@@ -47,7 +47,9 @@ def atomic_json(path, data):
 
 def save_torch(path, state):
     temp = path.with_suffix(".tmp")
-    torch.save(state, temp, pickle_protocol=4)
+    # File handles avoid the native PyTorch Windows Unicode-path limitation.
+    with temp.open("wb") as stream:
+        torch.save(state, stream, pickle_protocol=4)
     temp.replace(path)
 
 
@@ -209,7 +211,8 @@ def train_job(job, parent, learning, qualification, frozen):
     path = directory/"resume.pt"
     steps, states, requests = 0, [], []
     if path.exists():
-        steps, states, requests = restore(learner, replay, rng, torch.load(path, map_location="cpu"))
+        with path.open("rb") as stream:
+            steps, states, requests = restore(learner, replay, rng, torch.load(stream, map_location="cpu"))
     limit = len(job["training_paths"]) * env.N
     rows, episodes = [], []
     while steps < limit:
