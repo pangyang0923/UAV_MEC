@@ -118,6 +118,19 @@ class EnvironmentTests(unittest.TestCase):
             np.testing.assert_array_equal(y["u"], x["d"])
             self.assertAlmostEqual(y["edge_energy"], x["new_commitment_energy"])
 
+    def test_request_can_execute_exact_batch_with_new_upload(self):
+        env = self.env("strict")
+        with patch.object(env, "_solve", side_effect=RuntimeError("injected solver failure")):
+            _, _, _, _, x = env.step(action(power=0.05, split=1))
+            self.assertGreater(x["d"].sum(), 0)
+            z = action(power=0.04, local=0.1)
+            z[12:18] = 2 * (env.h * env.cU / env.dt) / env.fmax - 1
+            _, _, _, _, y = env.step(z)
+        self.assertFalse(y["fallback"])
+        np.testing.assert_array_equal(y["u"], x["d"])
+        self.assertGreater(y["d"].sum(), 0)
+        self.assertGreater(y["ell"].sum(), 0)
+
     def test_final_upload_off_and_remaining_inventory(self):
         env = self.env()
         env.t = env.N - 1
@@ -148,6 +161,46 @@ class EnvironmentTests(unittest.TestCase):
             _, _, _, _, x = env.step(action(edge=1))
         self.assertTrue(x["fallback"])
         self.assertTrue(all(not e["certified"] for e in x["events"]))
+
+    def test_late_solver_answer_is_discarded(self):
+        env = self.env("projection", timing="profile")
+        clock = [0.0]
+
+        def late_result(*args):
+            clock[0] = 0.081
+            vector = np.r_[(action(power=0.05) + 1) / 2, np.zeros(6)]
+            return SimpleNamespace(x=vector, status=0, success=True, nit=1, message="late")
+
+        with patch("k6_env.perf_counter", side_effect=lambda: clock[0]):
+            with patch.object(env, "_solve", side_effect=late_result):
+                _, _, _, _, x = env.step(action(edge=1))
+        self.assertTrue(x["search_timeout"])
+        self.assertTrue(x["fallback"])
+        np.testing.assert_array_equal(x["d"], 0)
+
+    def test_no_numerical_slack_for_shared_cpu(self):
+        env = self.env()
+        env.Q[:] = 800000
+        x = np.r_[np.zeros(12), np.full(6, 500e6), np.full(6, 0.5)]
+        decision, _ = env._certify(x)
+        self.assertIsNotNone(decision)
+        x[12] = np.nextafter(x[12], np.inf)
+        decision, reason = env._certify(x)
+        self.assertIsNone(decision)
+        self.assertEqual(reason, "boundary")
+
+    def test_strict_upload_does_not_spend_reserved_hover_energy(self):
+        strict = self.env("strict")
+        plain = self.env("direct")
+        x = np.r_[np.full(6, 0.01), np.zeros(12), np.ones(6)]
+        for env in (strict, plain):
+            env.Eu = env.reserve
+        baseline, _ = plain._certify(x)
+        protected, _ = strict._certify(x)
+        self.assertGreater(baseline["d"].sum(), 0)
+        np.testing.assert_array_equal(protected["d"], 0)
+        np.testing.assert_array_equal(protected["action"][:6], 0)
+        self.assertEqual(protected["Eu_next"], strict.reserve - strict.b)
 
     def test_reward_counts_only_actual_completion(self):
         env = self.env()

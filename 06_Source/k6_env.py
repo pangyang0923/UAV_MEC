@@ -136,7 +136,7 @@ class K6Env:
                          self.Eu - self.reserve - edge - self._edge_energy(self.cU * d / self.dt)]]
         return np.concatenate(margins)
 
-    def _precise(self, x, d, fallback, places):
+    def _precise(self, x, d, anchored, places):
         """Independent high-precision check of physical and rounded successor bounds."""
         def dec(value):
             return Decimal.from_float(float(value))
@@ -154,11 +154,8 @@ class K6Env:
             local = [min((1 - b) * a, cap - l) for b, a, cap, l in zip(beta, A, Lmax, L)]
             offload = [min(b * a, cap - o) for b, a, cap, o in zip(beta, A, Omax, O)]
             ell = [dt * f / c for f, c in zip(fl, cL)]
-            if fallback and self.strict:
-                u = h
-                fu = [c * v / dt for c, v in zip(cU, u)]
-            else:
-                u = [dt * f / c for f, c in zip(fu, cU)]
+            fu = [c * m / dt if anchor else f for c, m, f, anchor in zip(cU, h, fu, anchored)]
+            u = [m if anchor else dt * f / c for m, f, c, anchor in zip(h, fu, cU, anchored)]
             l_next = [l + a - v for l, a, v in zip(L, local, ell)]
             o_next = [o + a - v for o, a, v in zip(O, offload, d)]
             old = [q - v for q, v in zip(Q, u)]
@@ -202,10 +199,17 @@ class K6Env:
             p[:] = 0
         if self.fixed_split:
             x[18:] = self.beta
+        fu = x[12:18]
+        commitment_frequency = self.cU * self.h / self.dt
+        anchored = np.full(6, fallback and self.strict)
+        if self.strict:
+            # Represent the batch equality in bit units. Decode/encode around zero
+            # can perturb its equivalent frequency by a few machine units.
+            anchored |= (self.h > 0) & (np.abs(fu - commitment_frequency) <= 8 * np.spacing(self.fmax))
+            fu[anchored] = commitment_frequency[anchored]
         for _ in range(7):
-            _, _, fu, _, _, offload, _, u = self._services(x)
-            if fallback and self.strict:
-                u = self.h.copy()
+            _, _, _, _, _, offload, _, u = self._services(x)
+            u[anchored] = self.h[anchored]
             old = self.Q - u
             upper = np.minimum.reduce([self.O + offload, self.Qmax - old, self.dt * self.rates(p)])
             remaining = self.Eu - self.reserve - self._edge_energy(fu)
@@ -219,14 +223,14 @@ class K6Env:
             if not inactive.any():
                 break
             p[inactive] = 0
-        margins = self._margins(x, d, u_override=u if fallback and self.strict else None)
+        margins = self._margins(x, d, u_override=u)
         trigger = self.cfg["nominal_validation_trigger"]
         if not np.all(np.isfinite(margins)) or np.any(margins < -trigger):
             return None, "physical"
         # Inactive coordinates and fallback create exact equalities, so even an
         # ordinary admissible action commonly reaches this branch.
-        low, order_low, _ = self._precise(x, d, fallback, 50)
-        high, order_high, ledger = self._precise(x, d, fallback, 70)
+        low, order_low, _ = self._precise(x, d, anchored, 50)
+        high, order_high, ledger = self._precise(x, d, anchored, 70)
         order = self._sic(p)
         if order_low != order or order_high != order:
             return None, "sic_order"
@@ -243,6 +247,7 @@ class K6Env:
             return None, "conservation"
         return dict(action=x, d=d, ell=ell, u=u, L_next=L_next, O_next=O_next, Q_next=Q_next,
                     user_energy=user_energy, E_next=E_next, edge_energy=edge, Eu_next=Eu_next,
+                    batch_frequency_anchored=anchored,
                     admission_local=local, admission_offload=offload, reject_local=reject_local,
                     reject_offload=reject_offload, rates=rates, sic=order, residual=residual), None
 
