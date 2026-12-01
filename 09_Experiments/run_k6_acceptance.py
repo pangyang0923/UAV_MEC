@@ -1,6 +1,8 @@
 """M4 smoke runs with deterministic requests and independent ledger checks."""
 import argparse
 import csv
+from decimal import Decimal, localcontext
+from math import fsum
 import json
 import platform
 import sys
@@ -28,6 +30,15 @@ def request(obs, env):
     return 2 * np.clip(np.r_[power, frequency, edge, split] / env.scale, 0, 1) - 1
 
 
+def within_shared_queue_cap(queue, capacity):
+    total = fsum(queue)
+    if total != capacity:
+        return total < capacity
+    with localcontext() as context:
+        context.prec = 90
+        return sum(Decimal.from_float(float(q)) for q in queue) <= Decimal(capacity)
+
+
 def validate(info, env, obs, reward, next_obs, terminated):
     x = info
     raw, successor = obs * env.observation_scale, next_obs * env.observation_scale
@@ -48,7 +59,7 @@ def validate(info, env, obs, reward, next_obs, terminated):
         np.testing.assert_allclose(successor_queue, x[queue] + produced - served, atol=1e-9, rtol=0)
     np.testing.assert_allclose(x["admission_local"] + x["reject_local"], (1 - beta) * x["A"], atol=1e-9)
     np.testing.assert_allclose(x["admission_offload"] + x["reject_offload"], beta * x["A"], atol=1e-9)
-    assert x["Q_next"].sum() <= env.qmax and fu.sum() <= env.fmax + 1e-6
+    assert within_shared_queue_cap(x["Q_next"], env.qmax) and fsum(fu) <= env.fmax + 1e-6
     assert np.all(x["u"] <= x["Q"] + 1e-9)
     assert np.all(x["d"] <= env.dt * x["rates"] + 1e-9)
     np.testing.assert_array_equal(p > 0, x["d"] > 0)
