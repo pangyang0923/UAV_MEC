@@ -1,0 +1,9 @@
+version: K6-M5-FORMAL-R2
+learning_config: K6_M5_LEARNING_R1.yaml
+qualification_config: K6_M5_QUALIFICATION_R1.yaml
+smoke_seed: 540101
+smoke_model_seed: 5401
+workers: 10
+checkpoint_every_steps: 500
+retain_model_every_steps: 2000
+bootstrap_draws: 10000

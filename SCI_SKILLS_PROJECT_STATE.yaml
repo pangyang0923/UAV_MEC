@@ -17,7 +17,7 @@ research_direction: 有限能量下固定服务时域内的实际本地及机载
 working_title: null
 diagnosed_stage: M5
 stage_confidence: high
-working_checkpoint: M5 直接基线预热后接管资格通过独立复审，已提交正式训练申请 R2，启动预检与正式授权待审
+working_checkpoint: M5 R2 正式运行已授权，冻结清单与最小冒烟在本次执行中生成
 active_expert_skills: []
 expert_tasks:
   active: []
@@ -127,7 +127,7 @@ major_decision_approval:
   - 主算法
   - 正式实验
   - 目标期刊
-  current_candidate_authority: 资格检查授权已执行完成。共同启动预检、正式训练与正式基线实验均待单独授权。
+  current_candidate_authority: K6-M5-FORMAL-TRAINING-GO 授权相同首槽规则、一次六臂冒烟和 R2 正式预算
   k6_targeted_survey: 进入新增 K=6 专项调研前按 V1.1 形成任务书
   review_before_advancing: 按原项目治理安排独立科学复核及研究者确认
 provisional_method_application_plan:
@@ -204,15 +204,11 @@ completed_outputs:
   - 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_INDEPENDENT_REVIEW_R1.md
   - 09_Experiments/01_Protocols/K6_M5_FAIR_PROTOCOL_R2.md
   - 09_Experiments/01_Protocols/K6_M5_FORMAL_TRAINING_AUTH_REQUEST_R2.md
-current_blockers:
-- A 级正式启动范围。空初始边缘库存下六个 direct 离线 Actor 探针均未通过，需要共同启动与探索验证。
-- 正式训练及正式基线实验尚未授权
+current_blockers: []
 next_action:
   type: PROMPT
   stage: M5
-  plan: 09_Experiments/01_Protocols/K6_M5_FORMAL_TRAINING_AUTH_REQUEST_R2.md
-  expected_return_materials:
-  - 对正式训练授权申请 R2 中启动预检及正式待审条件的裁定
+  plan: 09_Experiments/01_Protocols/K6_M5_FORMAL_EXECUTION_R2.md
 external_baselines:
   status: 四类候选组合获原则认可；最终名单未冻结
   minimum_candidates:
@@ -382,3 +378,7 @@ m5_qualification_r1:
   formal_training_authorized: false
   formal_training_started: false
   formal_baselines_started: false
+m5_formal_r2:
+  status: authorized
+  artifact_root: 09_Experiments/02_Runs/K6_M5_FORMAL_R2
+  authorization: K6-M5-FORMAL-TRAINING-GO
