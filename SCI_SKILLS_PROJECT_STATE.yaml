@@ -17,7 +17,7 @@ research_direction: 有限能量下固定服务时域内的实际本地及机载
 working_title: null
 diagnosed_stage: M5
 stage_confidence: high
-working_checkpoint: M5 R2 15 个调参运行及配对验证完成，六臂 30 个正式训练复制执行中
+working_checkpoint: M5 R2 正式训练和配对测试完成，等待研究者审阅正式证据
 active_expert_skills: []
 expert_tasks:
   active: []
@@ -100,10 +100,10 @@ field_status:
     M4_acceptance: 18 项单测，12 个完整周期，240 槽逐槽账本审计通过
     M5_R1: SAC 与 TD3 请求语义与更新通过，25 项测试，六臂各 24 槽试跑，严格 SAC 与 TD3 独立复跑指纹一致
     M5_direct_qualification_R1: 两 direct 臂在三个配对种子上各 8/8 槽认证且正完成，共 360 槽账本通过及 31 项单测
+    M5_formal_R2: 六臂正式训练 600000 步，600 个独立配对周期已核算
   pending_verification:
-  - 正式启动口径与随机探索接管
-  - 正式预算、源码提交、候选名单、调参与独立测试路径审批
-  - Lyapunov 是否纳入主表
+  - 正式统计解释与论文主张审阅
+  - Lyapunov 是否纳入
   evidence_locked:
   - 文献覆盖与创新性
   - K=6 数学规格和安全性证明
@@ -127,7 +127,7 @@ major_decision_approval:
   - 主算法
   - 正式实验
   - 目标期刊
-  current_candidate_authority: K6-M5-FORMAL-TRAINING-GO 授权相同首槽规则、一次六臂冒烟和 R2 正式预算
+  current_candidate_authority: R2 正式运行已完成，结论与稿件写作待研究者审阅
   k6_targeted_survey: 进入新增 K=6 专项调研前按 V1.1 形成任务书
   review_before_advancing: 按原项目治理安排独立科学复核及研究者确认
 provisional_method_application_plan:
@@ -204,11 +204,14 @@ completed_outputs:
   - 09_Experiments/01_Protocols/K6_M5_QUALIFICATION_INDEPENDENT_REVIEW_R1.md
   - 09_Experiments/01_Protocols/K6_M5_FAIR_PROTOCOL_R2.md
   - 09_Experiments/01_Protocols/K6_M5_FORMAL_TRAINING_AUTH_REQUEST_R2.md
+  M5_formal_r2:
+  - 12_Deliveries/UAV_MEC_K6_M5_FORMAL_R2.zip
+  - 09_Experiments/02_Runs/K6_M5_FORMAL_R2/analysis/results.md
 current_blockers: []
 next_action:
   type: PROMPT
   stage: M5
-  plan: 09_Experiments/01_Protocols/K6_M5_FORMAL_EXECUTION_R2.md
+  plan: 09_Experiments/02_Runs/K6_M5_FORMAL_R2/analysis/results.md
 external_baselines:
   status: 四类候选组合获原则认可；最终名单未冻结
   minimum_candidates:
@@ -379,7 +382,7 @@ m5_qualification_r1:
   formal_training_started: false
   formal_baselines_started: false
 m5_formal_r2:
-  status: running_formal_training
+  status: completed
   artifact_root: 09_Experiments/02_Runs/K6_M5_FORMAL_R2
   authorization: K6-M5-FORMAL-TRAINING-GO
   source_sha: ea4e4713d77db49b674bdb73a16250615a58827e
@@ -391,3 +394,6 @@ m5_formal_r2:
   selected_learning_rates:
     sac: 0.0001
     td3: 0.001
+  training_steps: 600000
+  test_periods: 600
+  archive: 12_Deliveries/UAV_MEC_K6_M5_FORMAL_R2.zip
