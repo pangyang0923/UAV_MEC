@@ -17,7 +17,7 @@ research_direction: 有限能量下固定服务时域内的实际本地及机载
 working_title: null
 diagnosed_stage: M5
 stage_confidence: high
-working_checkpoint: M5 R2 正式运行已授权，冻结清单与最小冒烟在本次执行中生成
+working_checkpoint: M5 R2 15 个调参运行及配对验证完成，六臂 30 个正式训练复制执行中
 active_expert_skills: []
 expert_tasks:
   active: []
@@ -379,6 +379,15 @@ m5_qualification_r1:
   formal_training_started: false
   formal_baselines_started: false
 m5_formal_r2:
-  status: authorized
+  status: running_formal_training
   artifact_root: 09_Experiments/02_Runs/K6_M5_FORMAL_R2
   authorization: K6-M5-FORMAL-TRAINING-GO
+  source_sha: ea4e4713d77db49b674bdb73a16250615a58827e
+  frozen_run: 09_Experiments/02_Runs/K6_M5_FORMAL_R2/frozen_run.json
+  smoke_passed: true
+  smoke_summary: 09_Experiments/02_Runs/K6_M5_FORMAL_R2/smoke_summary.json
+  tuning_completed: 15
+  planned_training_steps: 600000
+  selected_learning_rates:
+    sac: 0.0001
+    td3: 0.001
